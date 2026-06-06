@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛІДЕР | Стоматологічний центр у Дунаївцях</title>
+    
+    <!-- Підключення преміальних шрифтів -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ЗМІННІ КОЛЬОРІВ ТА СТИЛІВ --- */
+        :root {
+            --bg-color: #F8F5F0; 
+            --text-dark: #4A331C; 
+            --text-body: #5C4E40; 
+            --gold-primary: #C69F5A; 
+            --gold-hover: #A88344;
+            --gold-light: rgba(198, 159, 90, 0.15);
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            
+            --radius-large: 24px;
+            --radius-button: 40px; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- ХЕДЕР ТА ЛОГОТИП --- */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--gold-light);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img {
+            max-height: 90px;
+            object-fit: contain;
+            /* Робить білий фон JPG прозорим на бежевому тлі */
+            mix-blend-mode: multiply; 
+        }
+
+        /* --- КНОПКИ --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--gold-primary);
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: var(--radius-button);
+            text-decoration: none;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(198, 159, 90, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(198, 159, 90, 0.4);
+        }
+
+        /* --- ГОЛОВНИЙ ЕКРАН (HERO) --- */
+        .hero {
+            padding: 60px 0 80px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content { flex: 1; }
+        .hero h1 { font-size: 42px; line-height: 1.2; margin-bottom: 20px; }
+        .hero-subtitle { font-size: 18px; margin-bottom: 30px; color: var(--text-body); }
+
+        .advantages-list { list-style: none; margin-bottom: 40px; }
+        .advantages-list li {
+            position: relative; padding-left: 30px; margin-bottom: 15px; font-size: 16px;
+        }
+        .advantages-list li::before {
+            content: '•'; position: absolute; left: 0; top: -2px; color: var(--gold-primary); font-size: 24px;
+        }
+
+        .hero-image-wrapper { flex: 1; position: relative; }
+        .hero-image {
+            width: 100%; height: auto;
+            border-radius: var(--radius-large);
+            box-shadow: 0 20px 40px rgba(74, 51, 28, 0.08);
+            object-fit: cover;
+            border-top-left-radius: 100px; border-bottom-right-radius: 100px;
+        }
+        .hero-image-wrapper::after {
+            content: ''; position: absolute; bottom: -20px; right: -20px; width: 100%; height: 100%;
+            border: 2px solid var(--gold-primary); border-radius: var(--radius-large);
+            border-top-left-radius: 100px; border-bottom-right-radius: 100px; z-index: -1; opacity: 0.3;
+        }
+
+        /* --- СІТКА ІНФОРМАЦІЇ (BENTO GRID) --- */
+        .section-features { padding: 80px 0; }
+        .grid-container {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;
+        }
+
+        .feature-card {
+            background-color: #fff; padding: 40px; border-radius: var(--radius-large);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid var(--gold-light);
+            transition: transform 0.3s ease; position: relative; overflow: hidden;
+        }
+        .feature-card:hover { transform: translateY(-5px); }
+        .card-number { font-family: var(--font-serif); font-size: 48px; color: var(--gold-light); line-height: 1; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 22px; margin-bottom: 15px; }
+
+        /* Картка з фотографією (Керівник / Фасад) */
+        .card-with-img {
+            grid-column: span 2; display: flex; padding: 0; align-items: stretch;
+        }
+        .card-with-img.reverse { flex-direction: row-reverse; }
+        .card-text-wrap { padding: 50px 40px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .card-photo-wrap { flex: 1; min-height: 350px; }
+        .card-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Маршрут пацієнта */
+        .card-full { grid-column: span 2; background-color: var(--text-dark); color: var(--bg-color); text-align: center; }
+        .card-full h3 { color: var(--gold-primary); }
+        .card-full .card-number { color: rgba(198, 159, 90, 0.2); }
+        .route-steps { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px; margin-top: 20px; font-family: var(--font-serif); font-size: 18px; color: #fff; }
+        .route-steps span { color: var(--gold-primary); }
+
+        /* --- ЗАКЛИК ДО ДІЇ --- */
+        .cta-section {
+            padding: 80px 0; text-align: center; background-color: var(--gold-light);
+            border-radius: var(--radius-large); margin: 40px 20px 80px; border: 1px solid rgba(198, 159, 90, 0.3);
+        }
+        .cta-section h2 { font-size: 32px; margin-bottom: 20px; }
+        .cta-section p { max-width: 600px; margin: 0 auto 30px; font-size: 18px; }
+
+        footer { text-align: center; padding: 30px 0; border-top: 1px solid var(--gold-light); font-size: 14px; color: var(--text-body); }
+
+        /* --- АДАПТИВ --- */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; padding: 40px 0; }
+            .hero h1 { font-size: 32px; }
+            .hero-image-wrapper { margin-top: 20px; order: -1; }
+            
+            .grid-container { grid-template-columns: 1fr; }
+            .card-full { grid-column: span 1; }
+            
+            .card-with-img, .card-with-img.reverse { flex-direction: column; grid-column: span 1; }
+            .card-photo-wrap { min-height: 250px; }
+            .card-text-wrap { padding: 30px 20px; }
+            
+            .cta-section { margin: 40px 10px; padding: 50px 20px; }
+            .route-steps { flex-direction: column; }
+            .route-steps span { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ХЕДЕР -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <!-- Ваше лого -->
+                <img src="https://i.postimg.cc/9Xp06nhX/logo.jpg" alt="ЛІДЕР - Стоматологічний центр" class="logo-img">
+            </a>
+            <button class="btn open-modal" style="padding: 12px 24px; font-size: 14px;">Консультація</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- СЕКЦІЯ 1: ГОЛОВНИЙ ЕКРАН (Фото зсередини) -->
+        <section class="hero container">
+            <div class="hero-content">
+                <h1>Лікуйте зуби без болю та зайвого стресу в Дунаївцях</h1>
+                <p class="hero-subtitle">Сучасна діагностика, уважний підхід та прозорий план лікування. Дізнайтеся вартість і варіанти лікування вже на першій консультації.</p>
+                
+                <ul class="advantages-list">
+                    <li>Повний план лікування та зрозумілий кошторис до початку робіт.</li>
+                    <li>Цифрова діагностика для точнішого підбору лікування.</li>
+                    <li>Зручний запис без довгого очікування в чергах.</li>
+                    <li>Нагадування про візит та супровід після лікування.</li>
+                </ul>
+
+                <button class="btn open-modal">Отримати консультацію</button>
+            </div>
+            <div class="hero-image-wrapper">
+                <!-- Фото інтер'єру -->
+                <img src="https://i.postimg.cc/4xpr0jDW/ser.jpg" alt="Інтер'єр стоматології" class="hero-image">
+            </div>
+        </section>
+
+        <!-- СЕКЦІЇ 2-6: ІНФОРМАЦІЙНІ КАРТКИ -->
+        <section class="section-features container">
+            <div class="grid-container">
+                
+                <!-- Блок 1 -->
+                <div class="feature-card">
+                    <div class="card-number">01</div>
+                    <h3>Отримайте повний спектр допомоги без пошуку різних спеціалістів</h3>
+                    <p>Лікування карієсу, професійна чистка, протезування, імплантація, естетична стоматологія та профілактика — все необхідне для здоров'я зубів в одному місці.</p>
+                </div>
+
+                <!-- Блок 2 -->
+                <div class="feature-card">
+                    <div class="card-number">02</div>
+                    <h3>Заздалегідь розумійте, що лікуємо і скільки це коштує</h3>
+                    <p>Детальна діагностика та покрокове пояснення допомагають приймати рішення спокійно і без неприємних сюрпризів під час лікування. Ви завжди знаєте наступний крок.</p>
+                </div>
+
+                <!-- Блок 3 (Довіра + Фото керівника) -->
+                <div class="feature-card card-with-img">
+                    <div class="card-text-wrap">
+                        <div class="card-number">03</div>
+                        <h3>Пацієнти повертаються до нас і рекомендують близьким</h3>
+                        <p>Відгуки пацієнтів, реальні клінічні випадки та результати лікування допоможуть оцінити якість нашої роботи ще до першого візиту. Наша команда особисто відповідає за ваш комфорт.</p>
+                    </div>
+                    <div class="card-photo-wrap">
+                        <!-- Фото керівника -->
+                        <img src="https://i.postimg.cc/TwQx4BWr/ker.jpg" alt="Керівник клініки">
+                    </div>
+                </div>
+
+                <!-- Блок 4 (Маршрут пацієнта) -->
+                <div class="feature-card card-full">
+                    <div class="card-number">04</div>
+                    <h3>Зрозумілий маршрут без зайвої плутанини</h3>
+                    <p>Від першої консультації до завершення лікування — ви завжди знаєте, що буде далі.</p>
+                    <div class="route-steps">
+                        Запис <span>➝</span> 
+                        Діагностика <span>➝</span> 
+                        План лікування <span>➝</span> 
+                        Виконання процедур <span>➝</span> 
+                        Супровід
+                    </div>
+                </div>
+
+                <!-- Блок 5 (Впевненість + Фото фасаду) -->
+                <div class="feature-card card-with-img reverse">
+                    <div class="card-text-wrap">
+                        <div class="card-number">05</div>
+                        <h3>Почувайтеся впевнено на кожному етапі лікування</h3>
+                        <p>Сучасне обладнання, суворе дотримання медичних протоколів, абсолютна стерильність інструментів та уважне ставлення до кожного пацієнта в стінах нашої клініки.</p>
+                    </div>
+                    <div class="card-photo-wrap">
+                        <!-- Фото ззовні (фасад) -->
+                        <img src="https://i.postimg.cc/85kQMwn4/vnes-stomat.jpg" alt="Фасад клініки">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- СЕКЦІЯ: ЗАКЛИК ДО ДІЇ -->
+        <section class="cta-section container">
+            <h2>Дізнайтеся стан своїх зубів та отримайте рекомендації на першій консультації</h2>
+            <p>Залиште заявку та отримайте консультацію, під час якої лікар відповість на всі запитання, пояснить можливі варіанти лікування та допоможе визначити наступний крок.</p>
+            <button class="btn open-modal">Отримати консультацію</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 Стоматологічний центр «ЛІДЕР», м. Дунаївці. Всі права захищено.</p>
+        </div>
+    </footer>
+
+    <!-- Скрипт кнопок -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.open-modal');
+            buttons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    alert('Дякуємо! Форма запису на консультацію незабаром відкриється.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
